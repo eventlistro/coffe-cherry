@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Cafemania – Cafenea de specialitate în Arad</title>
+    <meta
+      name="description"
+      content="Cafemania, cafenea de specialitate în Arad: espresso, pour-over și băuturi cu lapte, preparate cu răbdare și lumină. Vezi meniul și programul."
+    />
+    <meta name="theme-color" content="#2a1206" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="index, follow" />
+    <!-- TODO: după ce ai domeniul, adaugă <link rel="canonical" href="https://DOMENIU/" /> și fă og:image/og:url absolute -->
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cafemania" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:title" content="Cafemania – Chase the light" />
+    <meta property="og:description" content="Cafea de specialitate, preparată cu răbdare și lumină. Arad." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ceașcă de teracotă cu latte art în formă de inimă, pe travertin, în lumină de apus" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Manrope:wght@400;500;600&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Manrope:wght@400;500;600&display=swap"
+      />
+    </noscript>
+
+    <link rel="preload" as="image" href="/media/poster/1-fruct-mobil.webp" fetchpriority="high" />
+  </head>
+  <body>
+    <a class="skip" href="#continut">Sari la conținut</a>
+
+    <!-- ───────── Navigație ───────── -->
+    <header class="nav" data-nav>
+      <a class="nav__brand" href="#top" aria-label="Cafemania – începutul paginii" data-name>Cafemania</a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#meniu">Meniu</a>
+        <a href="#despre">Despre</a>
+        <a href="#viziteaza">Vizitează-ne</a>
+        <a class="btn btn--ghost btn--sm" href="#viziteaza" data-reserve>Rezervă</a>
+      </nav>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu-overlay" data-burger>
+        <span class="sr-only">Deschide meniul</span>
+        <span class="nav__burger-lines" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <div class="overlay" id="menu-overlay" hidden data-overlay>
+      <nav class="overlay__nav" aria-label="Meniu mobil">
+        <a href="#meniu">Meniu</a>
+        <a href="#despre">Despre</a>
+        <a href="#viziteaza">Vizitează-ne</a>
+      </nav>
+      <a class="btn btn--primary" href="#viziteaza" data-reserve>Rezervă</a>
+      <p class="overlay__foot"><span data-name>Cafemania</span> · <span data-city>Arad</span></p>
+    </div>
+
+    <!-- ───────── Atmosferă: umbre de frunze + grain ───────── -->
+    <div class="leaves" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- ───────── Scena fixă: un strat media pe capitol, crossfade la scroll ───────── -->
+    <div class="stage" aria-hidden="true">
+      <div class="layer is-first" data-layer="1-fruct" style="--tone: 137 64 19">
+        <div class="layer__backdrop"><img src="/media/poster/1-fruct-mobil.webp" alt="" decoding="async" /></div>
+        <div class="layer__frame">
+          <img class="layer__poster" src="/media/poster/1-fruct-mobil.webp" alt="" fetchpriority="high" decoding="async" />
+        </div>
+        <div class="layer__shade"></div>
+      </div>
+      <div class="layer" data-layer="2-boabe" style="--tone: 150 78 26">
+        <div class="layer__backdrop"></div>
+        <div class="layer__frame"></div>
+        <div class="layer__shade"></div>
+      </div>
+      <div class="layer" data-layer="3-pourover" style="--tone: 150 92 52">
+        <div class="layer__backdrop"></div>
+        <div class="layer__frame"></div>
+        <div class="layer__shade"></div>
+      </div>
+      <div class="layer layer--cup" data-layer="4-ceasca" style="--tone: 151 103 72">
+        <div class="layer__backdrop"></div>
+        <div class="layer__frame"></div>
+        <div class="layer__shade"></div>
+      </div>
+    </div>
+
+    <main id="continut">
+      <!-- 1 · Hero: fructul în lumină -->
+      <section class="chapter chapter--1" id="top" data-chapter="0" aria-labelledby="t1">
+        <div class="chapter__sticky">
+          <canvas class="dust" aria-hidden="true" data-dust></canvas>
+          <span class="num" aria-hidden="true">1</span>
+          <h1 class="split" id="t1" lang="en">
+            <span class="split__l" data-half="l"><span class="ln"><span>Chase</span></span></span>
+            <span class="split__r" data-half="r"><span class="ln"><span>the light</span></span></span>
+          </h1>
+          <div class="aside" data-aside>
+            <p class="lede" data-fade>Cafea de specialitate, preparată cu răbdare și lumină.</p>
+            <div class="actions" data-fade><a class="btn btn--primary" href="#meniu">Descoperă meniul</a></div>
+          </div>
+          <div class="cue" aria-hidden="true"><span class="cue__line"></span><span>Derulează</span></div>
+        </div>
+      </section>
+
+      <!-- 2 · Din fruct se nasc boabele -->
+      <section class="chapter chapter--2" id="despre" data-chapter="1" aria-labelledby="t2">
+        <div class="chapter__sticky">
+          <span class="num" aria-hidden="true">2</span>
+          <h2 class="split" id="t2" lang="en">
+            <span class="split__l" data-half="l"><span class="ln"><span>From the</span></span></span>
+            <span class="split__r" data-half="r"><span class="ln"><span>cherry</span></span></span>
+          </h2>
+          <div class="aside" data-aside>
+            <!-- TODO: verifică textul. Originea boabelor, fermele și profilul de prăjire nu sunt completate: adaugă-le aici când le ai. -->
+            <p class="lede" data-fade>Fiecare ceașcă începe cu un fruct copt, cules și prăjit cu grijă.</p>
+            <div class="actions" data-fade><a class="btn btn--ghost" href="#viziteaza">Vizitează-ne</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · Ritualul pour-over -->
+      <section class="chapter chapter--3" data-chapter="2" aria-labelledby="t3">
+        <div class="chapter__sticky">
+          <span class="num" aria-hidden="true">3</span>
+          <h2 class="split" id="t3" lang="en">
+            <span class="split__l" data-half="l"><span class="ln"><span>The golden</span></span><span class="ln"><span>ritual</span></span></span>
+            <span class="split__r split__r--small" data-half="r"
+              ><span class="ln"><span>Time is the</span></span><span class="ln"><span>secret ingredient</span></span></span
+            >
+          </h2>
+          <div class="aside" data-aside>
+            <ul class="traits" role="list">
+              <li class="trait" data-fade>
+                <!-- dripper -->
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M6 8h20l-6.5 11h-7z" />
+                  <path d="M12.5 19v2.5h7V19" />
+                  <path d="M9 24.5h14" />
+                  <path d="M16 3v2.5" />
+                </svg>
+                <span>Pour-over</span>
+              </li>
+              <li class="trait" data-fade>
+                <!-- boabă -->
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <ellipse cx="16" cy="16" rx="8.5" ry="11.5" transform="rotate(28 16 16)" />
+                  <path d="M12.2 7.6c3.6 3.6 3.9 12.4 7.6 16.8" />
+                </svg>
+                <span>Măcinată proaspăt</span>
+              </li>
+              <li class="trait" data-fade>
+                <!-- clepsidră -->
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M9 4h14M9 28h14" />
+                  <path d="M10.5 4c0 6 11 7 11 12s-11 6-11 12M21.5 4c0 6-11 7-11 12s11 6 11 12" />
+                  <path d="M13.5 25.5h5" />
+                </svg>
+                <span>Extracție lentă</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · Ceașca perfectă -->
+      <section class="chapter chapter--4" data-chapter="3" aria-labelledby="t4">
+        <div class="chapter__sticky">
+          <span class="num" aria-hidden="true">4</span>
+          <h2 class="split" id="t4" lang="en">
+            <span class="split__l" data-half="l"><span class="ln"><span>A little</span></span><span class="ln"><span>more</span></span></span>
+            <span class="split__r" data-half="r"><span class="ln"><span>gold in</span></span><span class="ln"><span>your day</span></span></span>
+          </h2>
+          <div class="aside" data-aside>
+            <ul class="pills" role="list" lang="en">
+              <li data-fade>Specialty beans</li>
+              <li data-fade>Freshly brewed</li>
+              <li data-fade>Made with care</li>
+            </ul>
+            <div class="actions" data-fade><a class="btn btn--primary btn--lg" href="#viziteaza">Vino la o cafea</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · Meniu -->
+      <section class="menu" id="meniu" aria-labelledby="t-meniu">
+        <div class="menu__inner">
+          <header class="menu__head" data-in>
+            <p class="eyebrow">Meniu</p>
+            <!-- TODO: verifică textul -->
+            <h2 class="title" id="t-meniu">Din bar, <br />pe masa ta</h2>
+            <!-- TODO: verifică textul -->
+            <p class="menu__note">Prețurile sunt în lei. Întreabă la bar ce cafea avem azi la filtru.</p>
+          </header>
+          <div class="menu__grid" data-menu></div>
+        </div>
+      </section>
+
+      <!-- 6 · Vizitează-ne -->
+      <section class="visit" id="viziteaza" aria-labelledby="t-visit">
+        <div class="visit__inner">
+          <header class="visit__head" data-in>
+            <p class="eyebrow"><span data-city>Arad</span></p>
+            <h2 class="title" id="t-visit">Vizitează-ne</h2>
+            <!-- TODO: verifică textul -->
+            <p class="visit__lede">Te așteptăm la o cafea, în lumina caldă a după-amiezii.</p>
+          </header>
+          <dl class="visit__grid">
+            <div class="visit__item" data-in>
+              <dt>Adresă</dt>
+              <dd>
+                <span data-info="address"></span>
+                <a class="link" data-info="maps" href="#" target="_blank" rel="noopener">Deschide în Google Maps</a>
+              </dd>
+            </div>
+            <div class="visit__item" data-in>
+              <dt>Program</dt>
+              <dd><ul class="hours" role="list" data-info="hours"></ul></dd>
+            </div>
+            <div class="visit__item" data-in>
+              <dt>Telefon</dt>
+              <dd><a class="link link--big" data-info="phone" href="#"></a></dd>
+            </div>
+            <div class="visit__item" data-in>
+              <dt>Instagram</dt>
+              <dd><a class="link link--big" data-info="instagram" href="#" target="_blank" rel="noopener"></a></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer__name" data-name>Cafemania</p>
+      <p class="footer__meta"><span data-city>Arad</span> · © <span data-year>2026</span></p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1060 @@
+/* ───────── Golden hour: paletă din clipuri ───────── */
+:root {
+  --bg: #2a1206; /* chihlimbar închis */
+  --deep: #1d0c04; /* meniu */
+  --cream: #f6e7d2;
+  --cream-soft: rgb(246 231 210 / 0.78);
+  --copper: #b0561c;
+  --amber: #d98a3d;
+  --terra: #b4623d;
+  --page: rgb(137, 64, 19);
+  --serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --sans: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+  --nav-h: 4.25rem;
+  --fw: 100vw; /* lățimea cadrului video (desktop: 9:16 din înălțime) */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img,
+svg,
+canvas,
+video {
+  display: block;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+::selection {
+  background: var(--amber);
+  color: var(--bg);
+}
+:focus-visible {
+  outline: 1px solid var(--cream);
+  outline-offset: 4px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip {
+  position: fixed;
+  top: -4rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--cream);
+  color: var(--bg);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: top 0.4s var(--ease);
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* ───────── Atmosferă ───────── */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: url("/grain.webp") 0 0 / 128px 128px repeat;
+}
+/* Umbre de frunze: soarele trece prin geam */
+.leaves {
+  position: fixed;
+  inset: -20%;
+  z-index: 5;
+  pointer-events: none;
+  background: url("/leaves.svg") 0 0 / 900px 900px repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  transform: translate3d(0, 0, 0) rotate(-8deg);
+  animation: leaves 46s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes leaves {
+  to {
+    transform: translate3d(5%, 3%, 0) rotate(-5deg) scale(1.04);
+  }
+}
+
+/* ───────── Butoane (pill) ───────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  font: 600 0.75rem/1 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    box-shadow 1s var(--ease),
+    background-color 1s var(--ease),
+    color 1s var(--ease),
+    transform 1s var(--ease);
+}
+.btn--primary {
+  background: var(--cream);
+  color: #2a1206;
+}
+.btn--ghost {
+  border: 1px solid var(--cream);
+  color: var(--cream);
+}
+.btn:hover {
+  box-shadow:
+    0 0 0 1px rgb(246 231 210 / 0.5),
+    0 0 36px 4px rgb(217 138 61 / 0.55);
+  transform: translateY(-1px);
+}
+.btn--ghost:hover {
+  background: rgb(246 231 210 / 0.08);
+}
+.btn--sm {
+  min-height: 40px;
+  padding: 0 1.25rem;
+  font-size: 0.6875rem;
+}
+.btn--lg {
+  min-height: 60px;
+  padding: 0 2.5rem;
+  font-size: 0.8125rem;
+}
+
+/* ───────── Navigație ───────── */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--nav-h) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) var(--gutter) 0;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 1s var(--ease),
+    border-color 1s var(--ease),
+    backdrop-filter 1s var(--ease);
+}
+.nav.is-scrolled {
+  background: rgb(42 18 6 / 0.45);
+  border-bottom-color: rgb(246 231 210 / 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+.nav__brand {
+  font: 500 0.8125rem/1 var(--sans);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.9rem 0;
+}
+.nav__links {
+  display: none;
+  align-items: center;
+  gap: 2.25rem;
+}
+.nav__links a:not(.btn) {
+  position: relative;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.5rem 0;
+}
+.nav__links a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.9s var(--ease);
+}
+.nav__links a:not(.btn):hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.nav__burger {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  margin-right: -12px;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  cursor: pointer;
+}
+.nav__burger-lines,
+.nav__burger-lines::before {
+  position: absolute;
+  left: 12px;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.8s var(--ease);
+}
+.nav__burger-lines {
+  top: 20px;
+}
+.nav__burger-lines::before {
+  content: "";
+  left: 0;
+  top: 7px;
+}
+.nav__burger[aria-expanded="true"] .nav__burger-lines {
+  transform: translateY(3.5px) rotate(45deg);
+}
+.nav__burger[aria-expanded="true"] .nav__burger-lines::before {
+  transform: translateY(-7px) rotate(-90deg);
+}
+
+/* Meniu mobil pe tot ecranul */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: calc(var(--nav-h) + env(safe-area-inset-top)) var(--gutter) calc(2rem + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(120% 70% at 85% 0%, rgb(176 86 28 / 0.5), transparent 60%),
+    radial-gradient(90% 60% at 0% 100%, rgb(180 98 61 / 0.25), transparent 60%),
+    var(--bg);
+  opacity: 0;
+  transition: opacity 0.9s var(--ease);
+}
+.overlay[hidden] {
+  display: none;
+}
+.overlay.is-open {
+  opacity: 1;
+}
+.overlay__nav {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: auto;
+}
+.overlay__nav a {
+  font: 500 clamp(2.75rem, 13vw, 4rem) / 1.1 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  padding: 0.2rem 0;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 1s var(--ease),
+    transform 1s var(--ease);
+}
+.overlay.is-open .overlay__nav a {
+  opacity: 1;
+  transform: none;
+}
+.overlay.is-open .overlay__nav a:nth-child(2) {
+  transition-delay: 0.08s;
+}
+.overlay.is-open .overlay__nav a:nth-child(3) {
+  transition-delay: 0.16s;
+}
+.overlay .btn {
+  align-self: flex-start;
+}
+.overlay__foot {
+  margin-top: auto;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+
+/* ───────── Scena (media fixă) ───────── */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--page);
+  contain: strict;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.layer.is-first {
+  opacity: 1;
+}
+.layer__frame,
+.layer__media,
+.layer__poster,
+.layer__media > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.layer__poster,
+.layer__media > video {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.layer__frame {
+  overflow: hidden;
+  background: rgb(var(--tone));
+}
+.media-fade {
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+}
+.media-fade.is-in,
+.layer__backdrop canvas.is-in {
+  opacity: 1;
+}
+.layer__backdrop {
+  display: none;
+}
+
+/* Mobil: gradient chihlimbar închis, discret: sus pentru titlu, jos pentru text */
+.layer__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(42 18 6 / 0.72) 0, rgb(42 18 6 / 0.42) 20svh, rgb(42 18 6 / 0) 40svh),
+    linear-gradient(0deg, rgb(42 18 6 / 0.82) 0, rgb(42 18 6 / 0.5) 18svh, rgb(42 18 6 / 0) 36svh);
+}
+/* Ceașca: jos e momentul cu laptele → doar sus */
+.layer--cup .layer__shade {
+  background: linear-gradient(180deg, rgb(42 18 6 / 0.82) 0, rgb(42 18 6 / 0.62) 30svh, rgb(42 18 6 / 0) 52svh);
+}
+
+/* ───────── Capitole ───────── */
+main {
+  position: relative;
+  z-index: 10;
+}
+.chapter {
+  position: relative;
+  height: 280svh; /* ~180svh de scroll fixat, cât avansează clipul */
+}
+.chapter__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  padding: calc(var(--nav-h) + env(safe-area-inset-top) + 2.5svh) var(--gutter) calc(2rem + env(safe-area-inset-bottom));
+}
+
+.num {
+  position: absolute;
+  top: calc(var(--nav-h) + env(safe-area-inset-top) - 0.5rem);
+  right: var(--gutter);
+  font: 300 clamp(4.5rem, 21vw, 6.5rem) / 1 var(--serif);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+  color: var(--cream);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* Titlul împărțit: rândul de sus la stânga, cel de jos la dreapta */
+.split {
+  position: relative;
+  display: grid;
+  gap: 0.05em;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(3rem, 15.5vw, 4.75rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-shadow: 0 0 48px rgb(42 18 6 / 0.45);
+}
+.split__l,
+.split__r {
+  display: block;
+}
+.split__r {
+  text-align: right;
+}
+.split__r--small {
+  margin-top: 0.9rem;
+  font-size: 0.34em;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  color: var(--cream-soft);
+}
+.chapter--4 .split {
+  font-size: clamp(2.5rem, 13.2vw, 4rem);
+}
+/* mască pe rând: textul urcă din spatele liniei */
+.ln {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0 0.08em;
+  margin: -0.04em 0 -0.08em;
+}
+.ln > span {
+  display: block;
+  will-change: transform;
+}
+
+/* Textul de sub titlu: pe mobil stă jos, peste gradient */
+.aside {
+  grid-row: 4;
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+.lede {
+  max-width: 22rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--cream);
+  text-shadow: 0 1px 18px rgb(42 18 6 / 0.6);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Atribute cu iconițe în linie subțire */
+.traits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+.trait {
+  display: grid;
+  gap: 0.7rem;
+  justify-items: start;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+.trait svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Pastile cu contur */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pills li {
+  padding: 0.55rem 1rem;
+  border: 1px solid rgb(246 231 210 / 0.55);
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgb(42 18 6 / 0.18);
+}
+/* Capitolul 4 pe mobil: totul sus; jos rămâne ceașca, curată */
+.chapter--4 .aside {
+  grid-row: 2;
+  margin-top: 1.5rem;
+  gap: 1.25rem;
+}
+
+/* Indiciu de scroll */
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  transform: translateX(-50%);
+  font-size: 0.625rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+.cue__line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(var(--cream), transparent);
+  transform-origin: top;
+  animation: cue 2.6s var(--ease) infinite;
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Praf auriu (doar hero) */
+.dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ───────── Meniu ───────── */
+.menu,
+.visit {
+  position: relative;
+  z-index: 10;
+  padding: clamp(6rem, 14vw, 11rem) var(--gutter);
+}
+.menu {
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgb(176 86 28 / 0.22), transparent 70%),
+    var(--deep);
+}
+.menu__inner,
+.visit__inner {
+  max-width: 76rem;
+  margin: 0 auto;
+}
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.title {
+  margin-top: 1.25rem;
+  font: 500 clamp(3rem, 13vw, 7.5rem) / 0.92 var(--serif);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.menu__note,
+.visit__lede {
+  margin-top: 1.5rem;
+  max-width: 28rem;
+  color: var(--cream-soft);
+}
+.menu__grid {
+  display: grid;
+  gap: 4rem;
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+.cat__title {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgb(246 231 210 / 0.2);
+  font: 500 clamp(1.75rem, 6vw, 2.25rem) / 1.1 var(--serif);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.cat__num {
+  font: 300 1rem/1 var(--serif);
+  color: var(--amber);
+  letter-spacing: 0.1em;
+}
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+}
+.item__name {
+  font-size: 1rem;
+}
+.item__dots {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 1px dotted rgb(246 231 210 / 0.35);
+  transform: translateY(-0.3em);
+}
+.item__price {
+  font: 500 1.125rem/1 var(--serif);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--cream);
+}
+.item__price small {
+  margin-left: 0.25em;
+  font: 500 0.6875rem var(--sans);
+  letter-spacing: 0.1em;
+  color: var(--cream-soft);
+}
+
+/* ───────── Vizitează-ne ───────── */
+.visit {
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgb(217 138 61 / 0.22), transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, rgb(180 98 61 / 0.16), transparent 70%),
+    var(--bg);
+}
+.visit__grid {
+  display: grid;
+  gap: 2.75rem;
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+}
+.visit__item {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(246 231 210 / 0.2);
+}
+.visit__item dt {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.visit__item dd {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: rgb(246 231 210 / 0.4);
+  transition: text-decoration-color 0.9s var(--ease), color 0.9s var(--ease);
+}
+.link:hover {
+  text-decoration-color: var(--amber);
+  color: #fff3e3;
+}
+.link--big {
+  font: 500 1.75rem/1.2 var(--serif);
+  letter-spacing: 0.01em;
+}
+.soon {
+  color: var(--cream-soft);
+}
+.hours {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 22rem;
+}
+.hours li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.hours span:last-child {
+  color: var(--cream-soft);
+}
+
+/* ───────── Footer ───────── */
+.footer {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  padding: 4.5rem var(--gutter) calc(3rem + env(safe-area-inset-bottom));
+  background: var(--deep);
+  border-top: 1px solid rgb(246 231 210 / 0.08);
+  text-align: center;
+}
+.footer__name {
+  font: 500 clamp(2.5rem, 12vw, 6rem) / 1 var(--serif);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding-left: 0.22em;
+}
+.footer__meta {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+
+/* ───────── Mobil: titlul pe două rânduri, stânga / dreapta ───────── */
+@media (max-width: 899px) {
+  .chapter--3 .split {
+    font-size: clamp(2.5rem, 13.4vw, 4rem);
+  }
+  .chapter--3 .split__l .ln:nth-child(2) {
+    text-align: right;
+  }
+  .chapter--3 .split__r--small {
+    margin-top: 1rem;
+    font-size: 0.4em;
+    color: var(--cream);
+  }
+  .layer[data-layer="3-pourover"] .layer__shade {
+    background:
+      linear-gradient(180deg, rgb(42 18 6 / 0.82) 0, rgb(42 18 6 / 0.6) 26svh, rgb(42 18 6 / 0) 46svh),
+      linear-gradient(0deg, rgb(42 18 6 / 0.85) 0, rgb(42 18 6 / 0.5) 16svh, rgb(42 18 6 / 0) 30svh);
+  }
+  /* 4: totul încape deasupra buzei ceștii */
+  .chapter--4 .split {
+    font-size: clamp(2rem, 9.4vw, 3rem);
+    gap: 0.12em;
+  }
+  .chapter--4 .split__l,
+  .chapter--4 .split__r {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.26em;
+  }
+  .chapter--4 .split__r {
+    justify-content: flex-end;
+  }
+  .chapter--4 .aside {
+    margin-top: 1.25rem;
+    gap: 1rem;
+  }
+  .chapter--4 .pills {
+    gap: 0.4rem;
+  }
+  .chapter--4 .pills li {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.625rem;
+  }
+}
+
+/* ───────── Tabletă / desktop mic ───────── */
+@media (min-width: 640px) {
+  .menu__grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(3rem, 7vw, 7rem);
+    row-gap: 5rem;
+  }
+  .visit__grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+  }
+}
+
+/* ───────── Desktop: video central, text pe ambele părți ───────── */
+@media (min-width: 900px) {
+  :root {
+    --nav-h: 5rem;
+    --fw: min(calc(100svh * 9 / 16), 46vw);
+  }
+  .nav__links {
+    display: flex;
+  }
+  .nav__burger {
+    display: none;
+  }
+
+  .layer__backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: rgb(var(--tone));
+  }
+  .layer__backdrop img,
+  .layer__backdrop canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(72px) saturate(1.15);
+    transform: scale(1.5);
+  }
+  .layer__backdrop canvas {
+    opacity: 0;
+    transition: opacity 0.8s ease-out;
+  }
+  /* lumina chihlimbar umple ecranul, dar e destul de joasă pentru text crem */
+  .layer__backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 90% at 50% 50%, rgb(42 18 6 / 0) 30%, rgb(42 18 6 / 0.5) 100%),
+      rgb(42 18 6 / 0.12);
+  }
+
+  /* clipul vertical în centru, cu marginile topite în fundal */
+  .layer__frame {
+    left: 50%;
+    width: var(--fw);
+    transform: translateX(-50%);
+    background: transparent;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 76%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 76%, transparent 100%);
+  }
+  .layer__shade,
+  .layer--cup .layer__shade {
+    background: linear-gradient(180deg, rgb(42 18 6 / 0.35) 0, rgb(42 18 6 / 0) 18svh);
+  }
+
+  /* Varianta 16:9 (când există): full-bleed, titlurile tot stânga/dreapta */
+  .layer.is-full .layer__backdrop {
+    display: none;
+  }
+  .layer.is-full .layer__frame {
+    left: 0;
+    width: 100%;
+    transform: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .layer.is-full .layer__shade {
+    background:
+      linear-gradient(90deg, rgb(42 18 6 / 0.7) 0, rgb(42 18 6 / 0) 34%, rgb(42 18 6 / 0) 66%, rgb(42 18 6 / 0.6) 100%),
+      linear-gradient(180deg, rgb(42 18 6 / 0.4) 0, rgb(42 18 6 / 0) 18svh);
+  }
+  .chapter.is-full {
+    --fw: 34vw;
+  }
+
+  .chapter__sticky {
+    grid-template-columns: 1fr var(--fw) 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 0;
+    padding: var(--nav-h) var(--gutter) 3rem;
+  }
+  .num {
+    top: calc(var(--nav-h) + 0.5rem);
+    left: var(--gutter);
+    right: auto;
+    font-size: clamp(7rem, 12vw, 12rem);
+    opacity: 0.14;
+  }
+  /* „subiectul stă între cuvinte”: jumătăți lipite de marginile clipului, ușor peste marginea topită */
+  .split {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: 1fr var(--fw) 1fr;
+    gap: 0;
+    font-size: clamp(3.5rem, 5.7vw, 7.25rem);
+    text-shadow: none;
+  }
+  .split__l,
+  .split__r {
+    grid-row: 1;
+    align-self: end;
+    position: relative;
+    z-index: 1;
+    font-size: inherit;
+  }
+  .split__l {
+    grid-column: 1;
+    text-align: right;
+    margin-right: -4.5vw;
+  }
+  .split__r {
+    grid-column: 3;
+    text-align: left;
+    margin-left: -4.5vw;
+  }
+  .chapter--1 .split__l,
+  .chapter--1 .split__r,
+  .chapter--2 .split__l,
+  .chapter--2 .split__r,
+  .chapter--4 .split {
+    font-size: clamp(3.5rem, 5.7vw, 7.25rem);
+  }
+  .chapter--4 .split__l,
+  .chapter--4 .split__r {
+    font-size: clamp(3.25rem, 5.2vw, 6.5rem);
+  }
+  .split__l,
+  .split__r,
+  .split__r--small {
+    font-family: var(--serif);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    text-shadow: 0 0 60px rgb(42 18 6 / 0.55);
+  }
+  .split__r--small {
+    align-self: end;
+    margin-top: 0;
+    font-size: clamp(1.5rem, 2.1vw, 2.5rem);
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+    color: var(--cream-soft);
+    padding-bottom: 0.4rem;
+  }
+  .chapter--3 .split__l {
+    font-size: clamp(3.25rem, 5.2vw, 6.5rem);
+  }
+  /* ceașca rămâne curată: titlul nu intră peste ea */
+  .chapter--4 .split__l {
+    margin-right: -0.5vw;
+  }
+  .chapter--4 .split__r {
+    margin-left: -0.5vw;
+  }
+  .chapter--4 .aside {
+    margin-right: -0.5vw;
+  }
+  .layer--cup .layer__backdrop::after {
+    background:
+      radial-gradient(60% 90% at 50% 50%, rgb(42 18 6 / 0.1) 30%, rgb(42 18 6 / 0.6) 100%),
+      rgb(42 18 6 / 0.3);
+  }
+  .layer--cup .layer__frame {
+    filter: brightness(0.9);
+  }
+
+  .aside,
+  .chapter--4 .aside {
+    grid-row: 3;
+    grid-column: 1;
+    justify-self: end;
+    width: min(100%, 24rem);
+    margin: 2.25rem -4.5vw 0 0;
+    gap: 1.75rem;
+  }
+  .chapter--3 .aside {
+    width: min(100%, 26rem);
+  }
+  .chapter--4 .aside {
+    width: min(100%, 25rem);
+  }
+  .lede {
+    font-size: 1.125rem;
+  }
+  .traits {
+    gap: 1.5rem;
+  }
+
+  .cue {
+    display: flex;
+  }
+
+  .menu__grid {
+    row-gap: 6rem;
+  }
+  .menu__head,
+  .visit__head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 4rem;
+    align-items: end;
+  }
+  .menu__head .eyebrow,
+  .visit__head .eyebrow {
+    grid-column: 1 / -1;
+  }
+  .menu__note,
+  .visit__lede {
+    justify-self: end;
+    margin-bottom: 0.6rem;
+  }
+  .visit__grid {
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 3rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --gutter: 5.5rem;
+  }
+}
+
+/* ───────── Mișcare redusă ───────── */
+@media (prefers-reduced-motion: reduce) {
+  .leaves,
+  .cue__line {
+    animation: none;
+  }
+  .dust {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

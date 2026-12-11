@@ -1,0 +1,14 @@
+{
+  "name": "cafenea-golden-hour",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host --port 5213",
+    "build": "vite build",
+    "preview": "vite preview --host --port 5213",
+    "media": "bash scripts/encode.sh"
+  },
+  "dependencies": { "gsap": "^3.15.1", "lenis": "^1.3.28" },
+  "devDependencies": { "vite": "^6.4.6" }
+}
