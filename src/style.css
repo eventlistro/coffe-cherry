@@ -340,10 +340,26 @@ ul {
   position: absolute;
   inset: 0;
   opacity: 0;
-  will-change: opacity, transform;
+  will-change: opacity, scale;
 }
 .layer.is-first {
   opacity: 1;
+}
+/* zoom de intrare (--push) × zoom de ieșire (--zoom): mișcare continuă între clipuri */
+.layer {
+  scale: calc(var(--push, 1) * var(--zoom, 1));
+}
+.flare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(55% 45% at 62% 30%, rgb(255 214 150 / 0.95), rgb(217 138 61 / 0.45) 45%, transparent 75%),
+    linear-gradient(180deg, rgb(217 138 61 / 0.35), rgb(176 86 28 / 0.15));
+  will-change: opacity;
 }
 .layer__frame,
 .layer__media,

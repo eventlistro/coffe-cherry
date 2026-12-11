@@ -220,7 +220,7 @@ class VideoScrub {
   tick() {
     const v = this.v;
     if (!this.ready || v.loop || v.seeking) return false;
-    if (Math.abs(v.currentTime - this.target) > 0.02) {
+    if (Math.abs(v.currentTime - this.target) > 1 / 60) {
       if (typeof v.fastSeek === "function" && isWebKitSafari) v.fastSeek(this.target);
       else v.currentTime = this.target;
       return true;
@@ -242,8 +242,8 @@ class FrameScrub {
     this.src = src;
     this.frames = new Array(FRAME_COUNT);
     this.loaded = new Uint8Array(FRAME_COUNT);
-    this.index = 0;
-    this.drawn = -1;
+    this.pos = 0;
+    this.drawn = "";
     this.dead = false;
     this.canvas = document.createElement("canvas");
     this.canvas.className = "media-fade";
@@ -276,7 +276,7 @@ class FrameScrub {
         this.frames[i] = img;
         this.loaded[i] = 1;
         if (i === 0) this.canvas.classList.add("is-in");
-        this.drawn = -1; // poate e un cadru mai apropiat de cel cerut
+        this.drawn = ""; // poate e un cadru mai apropiat de cel cerut
         next();
       };
       img.onerror = next;
@@ -289,10 +289,10 @@ class FrameScrub {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5); // cadrele au 540×960, mai mult nu ajută
     this.canvas.width = Math.max(1, Math.round(r.width * dpr));
     this.canvas.height = Math.max(1, Math.round(r.height * dpr));
-    this.drawn = -1;
+    this.drawn = "";
   }
   setProgress(p) {
-    this.index = Math.round(Math.min(1, Math.max(0, p)) * (FRAME_COUNT - 1));
+    this.pos = Math.min(1, Math.max(0, p)) * (FRAME_COUNT - 1);
   }
   nearest(i) {
     for (let d = 0; d < FRAME_COUNT; d++) {
@@ -301,20 +301,39 @@ class FrameScrub {
     }
     return -1;
   }
-  tick() {
-    const i = this.nearest(this.index);
-    if (i < 0 || i === this.drawn) return false;
-    const img = this.frames[i];
+  draw(img, alpha) {
     const { width: cw, height: ch } = this.canvas;
     const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
     const w = img.naturalWidth * s;
     const h = img.naturalHeight * s;
+    this.ctx.globalAlpha = alpha;
     this.ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
-    this.drawn = i;
+  }
+  tick() {
+    // Între două cadre vecine desenăm amândouă, al doilea cu opacitatea fracției:
+    // mișcarea curge continuu în loc să sară din cadru în cadru
+    const i0 = Math.floor(this.pos);
+    const i1 = Math.min(FRAME_COUNT - 1, i0 + 1);
+    let f = Math.round((this.pos - i0) * 24) / 24;
+    let a = i0,
+      b = i1;
+    if (!this.loaded[a] || !this.loaded[b]) {
+      a = this.nearest(Math.round(this.pos));
+      b = a;
+      f = 0;
+    }
+    if (a < 0) return false;
+    const key = `${a}:${b}:${f}`;
+    if (key === this.drawn) return false;
+    this.draw(this.frames[a], 1);
+    if (f > 0 && b !== a) this.draw(this.frames[b], f);
+    this.ctx.globalAlpha = 1;
+    this.drawn = key;
+    this.shown = f > 0.5 ? b : a;
     return true;
   }
   source() {
-    return this.drawn >= 0 ? this.frames[this.drawn] : null;
+    return this.drawn ? this.frames[this.shown] : null;
   }
   destroy() {
     this.dead = true;
@@ -331,6 +350,8 @@ class Layer {
     this.backdrop = el.querySelector(".layer__backdrop");
     this.engine = null;
     this.progress = 0;
+    this.shown = 0;
+    this.lastTick = 0;
     this.variant = variantFor(this.key);
     this.host = document.createElement("div");
     this.host.className = "layer__media";
@@ -377,14 +398,20 @@ class Layer {
     if (reducedMotion) this.engine = new VideoScrub(this.host, this.src, true);
     else if (ENGINE === "frames") this.engine = new FrameScrub(this.host, this.src);
     else this.engine = new VideoScrub(this.host, this.src);
+    this.shown = this.progress;
     this.engine.setProgress(this.progress);
   }
   setProgress(p) {
     this.progress = p;
-    this.engine?.setProgress(p);
   }
   tick(now) {
     if (!this.engine || this.el.style.visibility === "hidden") return;
+    // progresul afișat urmează scroll-ul cu o inerție scurtă (independentă de fps)
+    const dt = Math.min(0.1, (now - (this.lastTick || now)) / 1000);
+    this.lastTick = now;
+    const d = this.progress - this.shown;
+    this.shown = Math.abs(d) < 0.0004 ? this.progress : this.shown + d * (1 - Math.exp(-dt * 9));
+    this.engine.setProgress(this.shown);
     if (this.engine.tick()) this.bdDirty = true;
     // fundalul estompat se actualizează de max. ~20 ori/s: e oricum neclar, nu are nevoie de mai mult
     if (usesBackdrop(this.variant) && (this.bdDirty || reducedMotion) && now - this.bdLast > 50) {
@@ -415,6 +442,7 @@ class Layer {
 
 const layers = [...document.querySelectorAll("[data-layer]")].map((el) => new Layer(el));
 const chapters = [...document.querySelectorAll("[data-chapter]")];
+const flare = document.querySelector(".flare");
 const syncFull = () => chapters.forEach((c, i) => c.classList.toggle("is-full", layers[i].el.classList.contains("is-full")));
 syncFull();
 
@@ -513,6 +541,9 @@ const tones = layers.map((l) => `rgb(${l.el.style.getPropertyValue("--tone").tri
 // Pe mobil, unde textul ar acoperi un moment-cheie, îl retragem la timp (fracții din progresul clipului):
 //  2: fructul se crapă și stropii urcă în zona titlului
 const MOBILE_OUT = [null, [0.42, 0.56], null, null];
+// Zoom de potrivire la intrarea fiecărui clip: fructul din finalul clipului 1 e de ~1,6× mai mare
+// decât la începutul clipului 2, în același loc → clipul 2 pornește mărit și fructul nu „sare”
+const MATCH_ZOOM = [1, 1.6, 1.08, 1.08];
 const EASE = "power3.out";
 
 chapters.forEach((section, i) => {
@@ -525,11 +556,13 @@ chapters.forEach((section, i) => {
   const halfR = section.querySelector('[data-half="r"]');
   const dist = () => section.offsetHeight - window.innerHeight;
 
-  // Clipul avansează cât secțiunea e fixată
+  // Clipul avansează și în timpul tranzițiilor: clipul care pleacă își termină mișcarea
+  // în timp ce următorul își începe mișcarea, deci nu se suprapun niciodată două cadre înghețate
+  const last = i === chapters.length - 1;
   ScrollTrigger.create({
     trigger: section,
-    start: "top top",
-    end: "bottom bottom",
+    start: i === 0 ? "top top" : "top bottom",
+    end: last ? "bottom bottom" : "bottom top",
     onUpdate: (self) => layer.setProgress(self.progress),
     onRefresh: (self) => layer.setProgress(self.progress),
   });
@@ -541,26 +574,37 @@ chapters.forEach((section, i) => {
     onToggle: (self) => self.isActive && gsap.to(root, { "--page": tones[i], duration: 1.4, ease: "power2.out" }),
   });
 
-  // Crossfade lent din clipul anterior
+  // Tranziție legată: clipul vechi „împinge” înainte (zoom ușor), cel nou se așază din același zoom,
+  // iar la mijloc trec amândouă printr-un val de lumină aurie
   if (i > 0) {
     const prev = layers[i - 1];
-    gsap.fromTo(
-      layer.el,
-      { opacity: 0, scale: reducedMotion ? 1 : 1.04 },
-      {
-        opacity: 1,
-        scale: 1,
-        ease: "none",
+    const range = { trigger: section, start: "top bottom", end: "top top" };
+    // Clipul nou intră mărit cât să se potrivească cu ultimul cadru al celui vechi (match cut),
+    // apoi, după ce a acoperit imaginea, camera se retrage lin la încadrarea lui
+    const match = reducedMotion ? 1 : MATCH_ZOOM[i];
+    gsap
+      .timeline({
         scrollTrigger: {
-          trigger: section,
-          start: "top bottom",
-          end: "top top",
+          ...range,
           scrub: true,
           onLeave: () => (prev.el.style.visibility = "hidden"),
           onEnterBack: () => (prev.el.style.visibility = ""),
         },
-      }
-    );
+      })
+      .fromTo(layer.el, { opacity: 0 }, { opacity: 1, ease: "sine.inOut", duration: 0.6 }, 0)
+      .fromTo(layer.el, { "--push": match }, { "--push": 1, ease: "power2.inOut", duration: 0.55 }, 0.45);
+    if (!reducedMotion) {
+      gsap.fromTo(
+        prev.el,
+        { "--zoom": 1 },
+        { "--zoom": 1.07, ease: "sine.in", immediateRender: false, scrollTrigger: { ...range, scrub: true } }
+      );
+      ScrollTrigger.create({
+        ...range,
+        onUpdate: (self) => (flare.style.opacity = (Math.sin(Math.PI * self.progress) ** 1.5 * 0.5).toFixed(3)),
+        onToggle: (self) => !self.isActive && (flare.style.opacity = "0"),
+      });
+    }
   }
 
   if (reducedMotion) return;
